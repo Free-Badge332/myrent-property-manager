@@ -22,9 +22,26 @@ use the editor.
 - **AI gateway.** Keep model calls on Lovable's gateway, and keep
   `LOVABLE_API_KEY` out of browser code.
 - **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
+  which are enabled; `add_connector` only returns the dashboard link. When a
   connector is enabled, calls go through the connector gateway and need
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Linting
+
+The `lint` script runs Oxlint with the rules in `oxlint.config.ts`.
+Run it after changing code and fix each finding in the code: do not disable a
+rule, add an ignore or add a cast. Fix type errors first.
+
+Common findings:
+
+- Unhandled promise: `await` it, return it or give it a `.catch()`. Use `void`
+  only when a failure needs no handling.
+- `as` cast: check the value instead.
+- `sort()` or `reverse()`: use `toSorted()` or `toReversed()`.
+- Impure render: read the clock, random values and refs in an effect or a
+  handler.
+- Component defined inside a component: move it to module level.
+- File over 600 lines: move a component, hook or helper into its own file.

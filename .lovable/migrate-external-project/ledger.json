@@ -1,0 +1,79 @@
+[
+  {
+    "capability": "TanStack frontend, routes, components, styles, and bundled images",
+    "source": "GitHub repository ezadin2/myrent-property-manager",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Copy source into the Lovable project while retaining target platform configuration."
+  },
+  {
+    "capability": "Application database schema",
+    "source": "src/types/supabase.ts and REST API contracts",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Create the typed public schema, grants, role helper, and RLS policies in Lovable Cloud."
+  },
+  {
+    "capability": "Existing application records",
+    "source": "Hosted FaydaRent service; no record export in repository",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request CSV or JSON table exports after the preview."
+  },
+  {
+    "capability": "Existing auth identities and user profiles",
+    "source": "Supabase Auth; no user export in repository",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request original user IDs, email addresses, profiles, roles, and memberships; verify first-login email and password setup."
+  },
+  {
+    "capability": "Role-based authorization for admin, owner, and renter",
+    "source": "user_roles, profiles, dashboard routes, and admin REST endpoints",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Install separate user_roles storage, has_role helper, and RLS policies; verify role boundaries."
+  },
+  {
+    "capability": "Hosted REST API for listings, bookings, agreements, payments, handover, disputes, payouts, and administration",
+    "source": "https://myre-app-starter.onrender.com through /api/backend/*",
+    "outcome": "preserve during migration, then cut over application data to Lovable Cloud",
+    "status": "in_progress",
+    "next_action": "Verify public API reachability; backend source and provider access are required for full data cutover and authenticated API compatibility."
+  },
+  {
+    "capability": "Public agreement verification",
+    "source": "verifyAgreement server function and verify_agreement_public RPC",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Create a safe public verification RPC exposing only non-sensitive agreement details."
+  },
+  {
+    "capability": "Listing images and uploaded photos",
+    "source": "Bundled JPG assets and hosted listing image URLs",
+    "outcome": "preserve bundled assets and external URLs; migrate uploaded bytes when exports are supplied",
+    "status": "in_progress",
+    "next_action": "Copy bundled images; request original uploaded file exports for byte migration."
+  },
+  {
+    "capability": "Chapa payments and Fayda identity integration",
+    "source": "Hosted REST API; no provider credentials in repository",
+    "outcome": "preserve provider integrations",
+    "status": "pending",
+    "next_action": "Verify safe public paths; live provider verification requires the existing provider configuration and backend cutover."
+  },
+  {
+    "capability": "Demo admin, owner, and renter accounts",
+    "source": "signin.tsx demo account controls",
+    "outcome": "recreate without copying credential fields",
+    "status": "pending",
+    "next_action": "Create and verify fresh demo accounts in Lovable Cloud or replace controls with ordinary account creation."
+  },
+  {
+    "capability": "Production cutover and external callers",
+    "source": "Render deployment configuration and fixed hosted API URL",
+    "outcome": "preserve existing external service until cutover is verified",
+    "status": "pending",
+    "next_action": "Publish only after route, runtime, schema, auth, and representative CRUD verification."
+  }
+]
